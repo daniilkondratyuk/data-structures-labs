@@ -1,2 +1,5 @@
 ﻿  Source.cpp
+C:\Users\ASUS\GitHub-fleekwy\data-structure-labs\hashing\intersection-n-arrays\Source\Find_intersection.h(39,11): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  (компиляция исходного файла "Source.cpp")
+  
   Source.vcxproj -> C:\Users\ASUS\GitHub-fleekwy\data-structure-labs\hashing\intersection-n-arrays\x64\Debug\Source.exe
