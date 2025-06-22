@@ -1,12 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\graphs\\critical-nodes",
-    "\\graphs\\critical-nodes\\Source",
-    "\\hashing",
-    "\\hashing\\intersection-n-arrays",
-    "\\hashing\\intersection-n-arrays\\Source"
+    "\\trie-trees",
+    "\\trie-trees\\delete-words"
   ],
-  "SelectedNode": "\\hashing\\intersection-n-arrays\\Source\\Source.cpp",
+  "SelectedNode": "\\trie-trees\\delete-words\\delete-words.sln",
   "PreviewInSolutionExplorer": false
 }

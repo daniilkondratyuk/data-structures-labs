@@ -1,0 +1,3 @@
+﻿  Source.cpp
+C:\Users\ASUS\Рабочий стол\Study Materials\Programming\2 курс\Laboratory Works\Структуры данных\2 сем\laboratory 1\Source\Source.cpp(7,11): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  Source.vcxproj -> C:\Users\ASUS\Рабочий стол\Study Materials\Programming\2 курс\Laboratory Works\Структуры данных\2 сем\laboratory 1\x64\Debug\Source.exe

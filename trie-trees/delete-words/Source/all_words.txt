@@ -1,0 +1,409 @@
+Total words: 960
+dwell (2)
+do (8)
+door
+dog
+dolor
+dont (5)
+done
+does (2)
+doesnt
+dying
+darkness
+darkest
+dare
+disciple
+discover
+die
+difficult
+during
+decision
+destructive
+deep
+define
+deal
+dream (2)
+dreams (3)
+living (4)
+live (7)
+lived
+lives
+life (12)
+lies
+limit
+limits
+limited
+like
+little
+light
+lazy
+laugh
+luck
+letters
+levels
+learn
+learned
+lead
+leave
+lorem
+long
+love (4)
+loves
+the (67)
+them
+then (4)
+they (5)
+their (2)
+there (4)
+that (12)
+than
+this
+think (4)
+thinking
+thing (3)
+things (2)
+thousand
+thoughts
+those
+three
+throw
+tell
+tenacity
+two
+to (27)
+touched
+tomorrow
+toward
+tis
+tincidunt
+time (4)
+take
+taken
+task
+truth
+true
+trail
+quick
+question
+jumps
+just
+journey (2)
+brown
+but (7)
+busy (3)
+build
+be (8)
+begin
+beginning
+begins
+beautiful
+beauty
+beyond
+better
+belongs
+believe (2)
+best (3)
+because (3)
+become (3)
+behind
+big
+by (2)
+books (2)
+body
+blind
+fox
+for
+fortune
+forever
+form (2)
+forget
+follow
+foolish
+found
+focus
+final
+finally
+find
+finding
+first
+fight
+far
+face (2)
+fatal
+fall (4)
+falling (2)
+fail
+failure
+failed
+feel
+felt
+future (3)
+friend
+from (3)
+on (4)
+only (8)
+one (6)
+once (2)
+of (15)
+over (2)
+obligation
+or (3)
+outrageous
+our (5)
+other
+own
+opportunity
+sunshineand
+suffer
+sure
+sum
+success (2)
+sentence
+sense
+set
+secret
+see (3)
+seem
+seems
+seen
+slings
+science
+say
+says
+saying
+singularity
+single
+sit
+simple (2)
+simply
+should
+shots
+shadows
+so (5)
+soul
+something (2)
+sometimes
+someone (2)
+step
+stupidity
+still
+stay (2)
+started
+strength
+smile
+continue
+contains
+consectetur
+consent
+concentrate
+count
+counts
+courage
+computer (2)
+complicated
+common
+come
+comes (2)
+creating (2)
+create
+created (2)
+cry
+can (5)
+cant
+cannot
+capacity
+change (2)
+clever
+a (14)
+adipiscing
+all (4)
+alphabet
+also
+aliquam
+already
+always (2)
+an (4)
+and (16)
+any
+about (6)
+arrows
+artificial
+around
+are (5)
+arises
+act (2)
+actions
+as (3)
+asleep
+am (2)
+amet
+auctor
+ahead
+at (2)
+i (9)
+if (4)
+ive (2)
+in (19)
+instructions
+instead
+insist
+indomitable
+intelligence
+into
+infinite
+inferior
+is (45)
+isnt
+it (13)
+its (2)
+im
+impossible (3)
+imagine
+ipsum
+ignore
+ignorance
+every (2)
+everything (4)
+everyone
+even
+evil
+enough
+english
+eye (2)
+earth (2)
+excellence
+exist
+experience
+elit
+else
+elses
+eget
+programming
+process
+present
+predict
+pure
+purely
+purpose
+perform
+people (2)
+passion
+past
+path (2)
+possible
+power
+plans
+physical
+how (3)
+heaven
+heart
+human (3)
+hungry
+have (7)
+harder
+harmony
+habit
+happens
+happened
+happy
+happiness (2)
+no (3)
+not (17)
+nothing
+nobler
+now
+nisl (4)
+nature
+name
+never (4)
+need
+nullam
+whether
+when (3)
+where (4)
+what (11)
+whatever
+who (2)
+whole
+was (2)
+waste
+way (3)
+ways
+with (6)
+without (4)
+within
+will (4)
+wish (2)
+wisdom
+win
+we (11)
+were (2)
+well
+worth
+world (6)
+word
+words
+work (2)
+wont
+massive
+make (3)
+making (2)
+main
+may
+maybe
+many
+made
+mind (3)
+miles
+mistakes
+miss
+moment
+moments
+most (4)
+more
+merely
+must (3)
+universe (3)
+until
+under
+understand
+unexamined
+up (2)
+upon
+ultricies
+you (40)
+your (5)
+youre (2)
+yourself (3)
+reach
+reason
+ready
+real
+reality
+really
+repeatedly
+revenge
+rest
+romance
+room
+rarest
+rarely
+rising (2)
+right (2)
+viruses
+void
+go (3)
+god
+goes
+good
+greatest (2)
+glory (2)
+get (2)
+getting (2)
+give (2)
+know (2)
+knows
+knowing
+knowledge
+knock
+keep

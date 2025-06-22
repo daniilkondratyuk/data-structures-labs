@@ -1,0 +1,274 @@
+﻿// Лабораторная работа - Trie и Compressed Trie с удалением слов по множеству букв
+// Visual Studio 100% совместимая версия (без C++17 структурного связывания)
+
+#include <iostream>
+#include <fstream>
+#include <unordered_map>
+#include <unordered_set>
+#include <string>
+#include <algorithm>
+#include <cctype>
+using namespace std;
+
+// ──────────────────────── TrieNode ──────────────────────────────
+class TrieNode {
+public:
+    unordered_map<char, TrieNode*> children;
+    int count;
+
+    TrieNode() : count(0) {}
+
+    ~TrieNode() {
+        for (unordered_map<char, TrieNode*>::iterator it = children.begin(); it != children.end(); ++it) {
+            delete it->second;
+        }
+    }
+};
+
+// ───────────────────────── Trie ────────────────────────────────
+class Trie {
+private:
+    TrieNode* root;
+
+    bool isComposedOnlyOf(const string& word, const unordered_set<char>& letters) {
+        for (size_t i = 0; i < word.size(); ++i) {
+            if (letters.find(word[i]) == letters.end()) return false;
+        }
+        return true;
+    }
+
+    void collectAndDelete(TrieNode* node, string current, unordered_set<string>& result, const unordered_set<char>& letters) {
+        if (node->count > 0 && isComposedOnlyOf(current, letters)) {
+            result.insert(current);
+            node->count = 0;
+        }
+
+        for (unordered_map<char, TrieNode*>::iterator it = node->children.begin(); it != node->children.end(); ++it) {
+            char ch = it->first;
+            TrieNode* child = it->second;
+            collectAndDelete(child, current + ch, result, letters);
+        }
+    }
+
+    void printAll(TrieNode* node, string current, ostream& out) {
+        if (node->count > 0) {
+            out << current;
+            if (node->count > 1) {
+                out << " (" << node->count << ")";
+            }
+            out << endl;
+        }
+
+        for (unordered_map<char, TrieNode*>::iterator it = node->children.begin(); it != node->children.end(); ++it) {
+            char ch = it->first;
+            TrieNode* child = it->second;
+            printAll(child, current + ch, out);
+        }
+    }
+
+public:
+    Trie() {
+        root = new TrieNode();
+    }
+
+    ~Trie() {
+        delete root;
+    }
+
+    TrieNode* getRoot() { return root; }
+
+    void insert(const string& rawWord) {
+        string word = "";
+        for (size_t i = 0; i < rawWord.size(); ++i) {
+            if (isalpha((unsigned char)rawWord[i])) word += tolower((unsigned char)rawWord[i]);
+        }
+        if (word.empty()) return;
+
+        TrieNode* node = root;
+        for (size_t i = 0; i < word.size(); ++i) {
+            char ch = word[i];
+            if (node->children.find(ch) == node->children.end()) {
+                node->children[ch] = new TrieNode();
+            }
+            node = node->children[ch];
+        }
+        node->count++;
+    }
+
+    unordered_set<string> deleteWordsComposedOnlyOf(const unordered_set<char>& letters) {
+        unordered_set<string> result;
+        collectAndDelete(root, "", result, letters);
+        return result;
+    }
+
+    void printToFile(const unordered_set<string>& words, const string& filename) {
+        ofstream fout(filename.c_str());
+        for (unordered_set<string>::const_iterator it = words.begin(); it != words.end(); ++it) {
+            fout << *it << endl;
+        }
+        fout.close();
+    }
+
+    void printFullTree(const string& filename) {
+        ofstream fout(filename.c_str());
+        printAll(root, "", fout);
+        fout.close();
+
+        // Также выводим в консоль
+        printAll(root, "", cout);
+    }
+};
+
+// ───────────────────── Compressed Trie ─────────────────────────
+class CompressedTrie {
+public:
+    class Node {
+    public:
+        unordered_map<string, Node*> children;
+        int count;
+        Node() : count(0) {}
+        ~Node() {
+            for (unordered_map<string, Node*>::iterator it = children.begin(); it != children.end(); ++it) {
+                delete it->second;
+            }
+        }
+    };
+
+private:
+    Node* root;
+
+    bool isComposedOnlyOf(const string& word, const unordered_set<char>& letters) {
+        for (size_t i = 0; i < word.size(); ++i) {
+            if (letters.find(word[i]) == letters.end()) return false;
+        }
+        return true;
+    }
+
+    void deleteWordsUtil(Node* node, unordered_set<string>& result, string current, const unordered_set<char>& letters) {
+        if (node->count > 0 && isComposedOnlyOf(current, letters)) {
+            result.insert(current);
+            node->count = 0;
+        }
+        for (unordered_map<string, Node*>::iterator it = node->children.begin(); it != node->children.end(); ++it) {
+            string edge = it->first;
+            Node* child = it->second;
+            deleteWordsUtil(child, result, current + edge, letters);
+        }
+    }
+
+    void insertHelper(Node* node, const string& word) {
+        for (unordered_map<string, Node*>::iterator it = node->children.begin(); it != node->children.end(); ++it) {
+            string edge = it->first;
+            Node* child = it->second;
+
+            size_t i = 0;
+            while (i < edge.size() && i < word.size() && edge[i] == word[i]) ++i;
+
+            if (i == 0) continue;
+
+            if (i < edge.size()) {
+                string common = edge.substr(0, i);
+                string edgeRemainder = edge.substr(i);
+                string wordRemainder = word.substr(i);
+
+                Node* newNode = new Node();
+                newNode->children[edgeRemainder] = child;
+                node->children.erase(edge);
+                node->children[common] = newNode;
+
+                if (!wordRemainder.empty()) {
+                    newNode->children[wordRemainder] = new Node();
+                    newNode->children[wordRemainder]->count++;
+                }
+                else {
+                    newNode->count++;
+                }
+                return;
+            }
+            else if (i == word.size()) {
+                child->count++;
+                return;
+            }
+            else {
+                insertHelper(child, word.substr(i));
+                return;
+            }
+        }
+        node->children[word] = new Node();
+        node->children[word]->count++;
+    }
+
+public:
+    CompressedTrie() {
+        root = new Node();
+    }
+
+    ~CompressedTrie() {
+        delete root;
+    }
+
+    Node* getRoot() { return root; }
+
+    void insert(const string& rawWord) {
+        string word = "";
+        for (size_t i = 0; i < rawWord.size(); ++i) {
+            unsigned char ch = static_cast<unsigned char>(rawWord[i]);
+            if (isalpha(ch)) word += tolower(ch);
+        }
+        if (!word.empty()) insertHelper(root, word);
+    }
+
+    unordered_set<string> deleteWordsComposedOnlyOf(const unordered_set<char>& letters) {
+        unordered_set<string> result;
+        deleteWordsUtil(root, result, "", letters);
+        return result;
+    }
+};
+
+// ───────────────────────── main() ─────────────────────────────
+int main() {
+    Trie trie;
+    ifstream fin("input.txt");
+    string word;
+    while (fin >> word) {
+        trie.insert(word);
+    }
+    fin.close();
+
+    unordered_set<char> letters;
+    ifstream flet("letters.txt");
+    char c;
+    while (flet >> c) {
+        if (isalpha((unsigned char)c)) letters.insert(tolower((unsigned char)c));
+    }
+    flet.close();
+
+    unordered_set<string> deletedWords = trie.deleteWordsComposedOnlyOf(letters);
+
+    cout << "Deleted words from regular Trie:" << endl;
+    for (unordered_set<string>::iterator it = deletedWords.begin(); it != deletedWords.end(); ++it) {
+        cout << *it << endl;
+    }
+
+    trie.printToFile(deletedWords, "output.txt");
+
+    cout << "Full Trie tree with duplicates :";
+        trie.printFullTree("full_trie_output.txt");
+
+    // Дополнительно: то же самое для CompressedTrie
+    CompressedTrie cTrie;
+    ifstream fin2("input.txt");
+    while (fin2 >> word) {
+        cTrie.insert(word);
+    }
+    fin2.close();
+
+    unordered_set<string> deletedWordsCompressed = cTrie.deleteWordsComposedOnlyOf(letters);
+
+    cout << "Deleted words from CompressedTrie : " << endl;
+        for (unordered_set<string>::iterator it = deletedWordsCompressed.begin(); it != deletedWordsCompressed.end(); ++it) {
+            cout << *it << endl;
+        }
+
+    return 0;
+}
